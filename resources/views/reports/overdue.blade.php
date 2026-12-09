@@ -73,13 +73,13 @@
                     <td>{{ \Carbon\Carbon::parse($payment->paid_at)->format('h:i:s') }}</td>
                     <td>{{ $loan->id }}</td>
                     <td>{{ $loan->debtor->fname }} {{ $loan->debtor->lname }}</td>
-                    <td>{{ number_format($payment->amount, 2) }}</td>
+                    <td>₱{{ number_format($payment->amount, 2) }}</td>
                     <td>
                         @foreach ($allocations as $allocation)
                             #{{ $allocation->paymentSchedule->id }}
                             {{ $allocation->paymentSchedule->date->format('F j, Y') }}
                             {{ number_format($allocation->amount, 2) }}
-                            balance {{ number_format($allocation->paymentSchedule->balance, 2) }}
+                            balance ₱{{ number_format($allocation->paymentSchedule->balance, 2) }}
                             <br>
                         @endforeach
                     </td>
@@ -94,7 +94,7 @@
 
 </body>
 </html>
-    <form method="GET" action="{{ url('/reports/overdue') }}">
+    {{-- <form method="GET" action="{{ url('/reports/overdue') }}">
         <input type="text" name="loan_id" list="loan-ids" value="{{ $loanId }}">
         <datalist id="loan-ids">
             @foreach ($overdues->pluck('loan_id')->unique() as $overdueLoanId)
@@ -104,9 +104,9 @@
         <button type="submit">Go</button>
     </form>
 
-    <br>
+    <br> --}}
 
-    <table border="1" cellpadding="10">
+    {{-- <table border="1" cellpadding="10">
         <thead>
             <tr>
                 <th>Time</th>
@@ -144,7 +144,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </table> --}}
 
 </body>
 </html>
